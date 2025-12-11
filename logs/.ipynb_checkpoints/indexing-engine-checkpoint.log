@@ -1,0 +1,399 @@
+2025-12-11 15:27:04.0409 - ERROR - graphrag.language_model.providers.litellm.services.retry.exponential_retry - ExponentialRetry: Request failed, retrying, retries=1, delay=2.0, max_retries=10, exception=litellm.NotFoundError: OpenAIException - The model `qwen_flash` does not exist or you do not have access to it.
+Traceback (most recent call last):
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/llms/openai/openai.py", line 835, in acompletion
+    headers, response = await self.make_openai_chat_completion_request(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/litellm_core_utils/logging_utils.py", line 190, in async_wrapper
+    result = await func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/llms/openai/openai.py", line 459, in make_openai_chat_completion_request
+    raise e
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/llms/openai/openai.py", line 436, in make_openai_chat_completion_request
+    await openai_aclient.chat.completions.with_raw_response.create(
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/openai/_legacy_response.py", line 381, in wrapped
+    return cast(LegacyAPIResponse[R], await func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/openai/resources/chat/completions/completions.py", line 2678, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/openai/_base_client.py", line 1794, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/openai/_base_client.py", line 1594, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.NotFoundError: Error code: 404 - {'error': {'message': 'The model `qwen_flash` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'param': None, 'code': 'model_not_found'}, 'request_id': 'a805c052-4efd-4a18-9806-1df784cb094a'}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/main.py", line 607, in acompletion
+    response = await init_response
+               ^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/llms/openai/openai.py", line 882, in acompletion
+    raise OpenAIError(
+litellm.llms.openai.common_utils.OpenAIError: Error code: 404 - {'error': {'message': 'The model `qwen_flash` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'param': None, 'code': 'model_not_found'}, 'request_id': 'a805c052-4efd-4a18-9806-1df784cb094a'}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/graphrag/language_model/providers/litellm/services/retry/exponential_retry.py", line 71, in aretry
+    return await func(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/graphrag/language_model/providers/litellm/chat_model.py", line 109, in _base_acompletion
+    return await acompletion(**new_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/utils.py", line 1643, in wrapper_async
+    raise e
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/utils.py", line 1489, in wrapper_async
+    result = await original_function(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/main.py", line 626, in acompletion
+    raise exception_type(
+          ^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 2329, in exception_type
+    raise e
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 376, in exception_type
+    raise NotFoundError(
+litellm.exceptions.NotFoundError: litellm.NotFoundError: OpenAIException - The model `qwen_flash` does not exist or you do not have access to it.
+2025-12-11 15:27:06.0674 - ERROR - graphrag.language_model.providers.litellm.services.retry.exponential_retry - ExponentialRetry: Request failed, retrying, retries=2, delay=4.0, max_retries=10, exception=litellm.NotFoundError: OpenAIException - The model `qwen_flash` does not exist or you do not have access to it.
+Traceback (most recent call last):
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/llms/openai/openai.py", line 835, in acompletion
+    headers, response = await self.make_openai_chat_completion_request(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/litellm_core_utils/logging_utils.py", line 190, in async_wrapper
+    result = await func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/llms/openai/openai.py", line 459, in make_openai_chat_completion_request
+    raise e
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/llms/openai/openai.py", line 436, in make_openai_chat_completion_request
+    await openai_aclient.chat.completions.with_raw_response.create(
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/openai/_legacy_response.py", line 381, in wrapped
+    return cast(LegacyAPIResponse[R], await func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/openai/resources/chat/completions/completions.py", line 2678, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/openai/_base_client.py", line 1794, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/openai/_base_client.py", line 1594, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.NotFoundError: Error code: 404 - {'error': {'message': 'The model `qwen_flash` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'param': None, 'code': 'model_not_found'}, 'request_id': '2d007063-4fd1-43a7-ba3d-7930f444295d'}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/main.py", line 607, in acompletion
+    response = await init_response
+               ^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/llms/openai/openai.py", line 882, in acompletion
+    raise OpenAIError(
+litellm.llms.openai.common_utils.OpenAIError: Error code: 404 - {'error': {'message': 'The model `qwen_flash` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'param': None, 'code': 'model_not_found'}, 'request_id': '2d007063-4fd1-43a7-ba3d-7930f444295d'}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/graphrag/language_model/providers/litellm/services/retry/exponential_retry.py", line 71, in aretry
+    return await func(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/graphrag/language_model/providers/litellm/chat_model.py", line 109, in _base_acompletion
+    return await acompletion(**new_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/utils.py", line 1643, in wrapper_async
+    raise e
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/utils.py", line 1489, in wrapper_async
+    result = await original_function(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/main.py", line 626, in acompletion
+    raise exception_type(
+          ^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 2329, in exception_type
+    raise e
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 376, in exception_type
+    raise NotFoundError(
+litellm.exceptions.NotFoundError: litellm.NotFoundError: OpenAIException - The model `qwen_flash` does not exist or you do not have access to it.
+2025-12-11 15:27:11.0350 - ERROR - graphrag.language_model.providers.litellm.services.retry.exponential_retry - ExponentialRetry: Request failed, retrying, retries=3, delay=8.0, max_retries=10, exception=litellm.NotFoundError: OpenAIException - The model `qwen_flash` does not exist or you do not have access to it.
+Traceback (most recent call last):
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/llms/openai/openai.py", line 835, in acompletion
+    headers, response = await self.make_openai_chat_completion_request(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/litellm_core_utils/logging_utils.py", line 190, in async_wrapper
+    result = await func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/llms/openai/openai.py", line 459, in make_openai_chat_completion_request
+    raise e
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/llms/openai/openai.py", line 436, in make_openai_chat_completion_request
+    await openai_aclient.chat.completions.with_raw_response.create(
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/openai/_legacy_response.py", line 381, in wrapped
+    return cast(LegacyAPIResponse[R], await func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/openai/resources/chat/completions/completions.py", line 2678, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/openai/_base_client.py", line 1794, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/openai/_base_client.py", line 1594, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.NotFoundError: Error code: 404 - {'error': {'message': 'The model `qwen_flash` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'param': None, 'code': 'model_not_found'}, 'request_id': '8fe58158-6543-407f-96fc-b70e671ba7ad'}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/main.py", line 607, in acompletion
+    response = await init_response
+               ^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/llms/openai/openai.py", line 882, in acompletion
+    raise OpenAIError(
+litellm.llms.openai.common_utils.OpenAIError: Error code: 404 - {'error': {'message': 'The model `qwen_flash` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'param': None, 'code': 'model_not_found'}, 'request_id': '8fe58158-6543-407f-96fc-b70e671ba7ad'}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/graphrag/language_model/providers/litellm/services/retry/exponential_retry.py", line 71, in aretry
+    return await func(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/graphrag/language_model/providers/litellm/chat_model.py", line 109, in _base_acompletion
+    return await acompletion(**new_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/utils.py", line 1643, in wrapper_async
+    raise e
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/utils.py", line 1489, in wrapper_async
+    result = await original_function(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/main.py", line 626, in acompletion
+    raise exception_type(
+          ^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 2329, in exception_type
+    raise e
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 376, in exception_type
+    raise NotFoundError(
+litellm.exceptions.NotFoundError: litellm.NotFoundError: OpenAIException - The model `qwen_flash` does not exist or you do not have access to it.
+2025-12-11 15:27:20.0756 - ERROR - graphrag.language_model.providers.litellm.services.retry.exponential_retry - ExponentialRetry: Request failed, retrying, retries=4, delay=16.0, max_retries=10, exception=litellm.NotFoundError: OpenAIException - The model `qwen_flash` does not exist or you do not have access to it.
+Traceback (most recent call last):
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/llms/openai/openai.py", line 835, in acompletion
+    headers, response = await self.make_openai_chat_completion_request(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/litellm_core_utils/logging_utils.py", line 190, in async_wrapper
+    result = await func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/llms/openai/openai.py", line 459, in make_openai_chat_completion_request
+    raise e
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/llms/openai/openai.py", line 436, in make_openai_chat_completion_request
+    await openai_aclient.chat.completions.with_raw_response.create(
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/openai/_legacy_response.py", line 381, in wrapped
+    return cast(LegacyAPIResponse[R], await func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/openai/resources/chat/completions/completions.py", line 2678, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/openai/_base_client.py", line 1794, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/openai/_base_client.py", line 1594, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.NotFoundError: Error code: 404 - {'error': {'message': 'The model `qwen_flash` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'param': None, 'code': 'model_not_found'}, 'request_id': 'a06cac72-0155-4b47-a30c-612ffdfc92c6'}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/main.py", line 607, in acompletion
+    response = await init_response
+               ^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/llms/openai/openai.py", line 882, in acompletion
+    raise OpenAIError(
+litellm.llms.openai.common_utils.OpenAIError: Error code: 404 - {'error': {'message': 'The model `qwen_flash` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'param': None, 'code': 'model_not_found'}, 'request_id': 'a06cac72-0155-4b47-a30c-612ffdfc92c6'}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/graphrag/language_model/providers/litellm/services/retry/exponential_retry.py", line 71, in aretry
+    return await func(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/graphrag/language_model/providers/litellm/chat_model.py", line 109, in _base_acompletion
+    return await acompletion(**new_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/utils.py", line 1643, in wrapper_async
+    raise e
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/utils.py", line 1489, in wrapper_async
+    result = await original_function(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/main.py", line 626, in acompletion
+    raise exception_type(
+          ^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 2329, in exception_type
+    raise e
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 376, in exception_type
+    raise NotFoundError(
+litellm.exceptions.NotFoundError: litellm.NotFoundError: OpenAIException - The model `qwen_flash` does not exist or you do not have access to it.
+2025-12-11 15:27:37.0063 - ERROR - graphrag.language_model.providers.litellm.services.retry.exponential_retry - ExponentialRetry: Request failed, retrying, retries=5, delay=32.0, max_retries=10, exception=litellm.NotFoundError: OpenAIException - The model `qwen_flash` does not exist or you do not have access to it.
+Traceback (most recent call last):
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/llms/openai/openai.py", line 835, in acompletion
+    headers, response = await self.make_openai_chat_completion_request(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/litellm_core_utils/logging_utils.py", line 190, in async_wrapper
+    result = await func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/llms/openai/openai.py", line 459, in make_openai_chat_completion_request
+    raise e
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/llms/openai/openai.py", line 436, in make_openai_chat_completion_request
+    await openai_aclient.chat.completions.with_raw_response.create(
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/openai/_legacy_response.py", line 381, in wrapped
+    return cast(LegacyAPIResponse[R], await func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/openai/resources/chat/completions/completions.py", line 2678, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/openai/_base_client.py", line 1794, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/openai/_base_client.py", line 1594, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.NotFoundError: Error code: 404 - {'error': {'message': 'The model `qwen_flash` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'param': None, 'code': 'model_not_found'}, 'request_id': 'cfd96762-c295-42cb-9085-7f6fdd1e7f70'}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/main.py", line 607, in acompletion
+    response = await init_response
+               ^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/llms/openai/openai.py", line 882, in acompletion
+    raise OpenAIError(
+litellm.llms.openai.common_utils.OpenAIError: Error code: 404 - {'error': {'message': 'The model `qwen_flash` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'param': None, 'code': 'model_not_found'}, 'request_id': 'cfd96762-c295-42cb-9085-7f6fdd1e7f70'}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/graphrag/language_model/providers/litellm/services/retry/exponential_retry.py", line 71, in aretry
+    return await func(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/graphrag/language_model/providers/litellm/chat_model.py", line 109, in _base_acompletion
+    return await acompletion(**new_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/utils.py", line 1643, in wrapper_async
+    raise e
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/utils.py", line 1489, in wrapper_async
+    result = await original_function(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/main.py", line 626, in acompletion
+    raise exception_type(
+          ^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 2329, in exception_type
+    raise e
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 376, in exception_type
+    raise NotFoundError(
+litellm.exceptions.NotFoundError: litellm.NotFoundError: OpenAIException - The model `qwen_flash` does not exist or you do not have access to it.
+2025-12-11 15:28:10.0667 - ERROR - graphrag.language_model.providers.litellm.services.retry.exponential_retry - ExponentialRetry: Request failed, retrying, retries=6, delay=64.0, max_retries=10, exception=litellm.NotFoundError: OpenAIException - The model `qwen_flash` does not exist or you do not have access to it.
+Traceback (most recent call last):
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/llms/openai/openai.py", line 835, in acompletion
+    headers, response = await self.make_openai_chat_completion_request(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/litellm_core_utils/logging_utils.py", line 190, in async_wrapper
+    result = await func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/llms/openai/openai.py", line 459, in make_openai_chat_completion_request
+    raise e
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/llms/openai/openai.py", line 436, in make_openai_chat_completion_request
+    await openai_aclient.chat.completions.with_raw_response.create(
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/openai/_legacy_response.py", line 381, in wrapped
+    return cast(LegacyAPIResponse[R], await func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/openai/resources/chat/completions/completions.py", line 2678, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/openai/_base_client.py", line 1794, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/openai/_base_client.py", line 1594, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.NotFoundError: Error code: 404 - {'error': {'message': 'The model `qwen_flash` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'param': None, 'code': 'model_not_found'}, 'request_id': '6b344a0b-f75b-401f-ad1d-c8e48ecc6a80'}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/main.py", line 607, in acompletion
+    response = await init_response
+               ^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/llms/openai/openai.py", line 882, in acompletion
+    raise OpenAIError(
+litellm.llms.openai.common_utils.OpenAIError: Error code: 404 - {'error': {'message': 'The model `qwen_flash` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'param': None, 'code': 'model_not_found'}, 'request_id': '6b344a0b-f75b-401f-ad1d-c8e48ecc6a80'}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/graphrag/language_model/providers/litellm/services/retry/exponential_retry.py", line 71, in aretry
+    return await func(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/graphrag/language_model/providers/litellm/chat_model.py", line 109, in _base_acompletion
+    return await acompletion(**new_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/utils.py", line 1643, in wrapper_async
+    raise e
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/utils.py", line 1489, in wrapper_async
+    result = await original_function(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/main.py", line 626, in acompletion
+    raise exception_type(
+          ^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 2329, in exception_type
+    raise e
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 376, in exception_type
+    raise NotFoundError(
+litellm.exceptions.NotFoundError: litellm.NotFoundError: OpenAIException - The model `qwen_flash` does not exist or you do not have access to it.
+2025-12-11 15:29:15.0194 - ERROR - graphrag.language_model.providers.litellm.services.retry.exponential_retry - ExponentialRetry: Request failed, retrying, retries=7, delay=128.0, max_retries=10, exception=litellm.NotFoundError: OpenAIException - The model `qwen_flash` does not exist or you do not have access to it.
+Traceback (most recent call last):
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/llms/openai/openai.py", line 835, in acompletion
+    headers, response = await self.make_openai_chat_completion_request(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/litellm_core_utils/logging_utils.py", line 190, in async_wrapper
+    result = await func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/llms/openai/openai.py", line 459, in make_openai_chat_completion_request
+    raise e
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/llms/openai/openai.py", line 436, in make_openai_chat_completion_request
+    await openai_aclient.chat.completions.with_raw_response.create(
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/openai/_legacy_response.py", line 381, in wrapped
+    return cast(LegacyAPIResponse[R], await func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/openai/resources/chat/completions/completions.py", line 2678, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/openai/_base_client.py", line 1794, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/openai/_base_client.py", line 1594, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.NotFoundError: Error code: 404 - {'error': {'message': 'The model `qwen_flash` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'param': None, 'code': 'model_not_found'}, 'request_id': '736204ab-8551-4680-b8bf-c749ddb495dd'}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/main.py", line 607, in acompletion
+    response = await init_response
+               ^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/llms/openai/openai.py", line 882, in acompletion
+    raise OpenAIError(
+litellm.llms.openai.common_utils.OpenAIError: Error code: 404 - {'error': {'message': 'The model `qwen_flash` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'param': None, 'code': 'model_not_found'}, 'request_id': '736204ab-8551-4680-b8bf-c749ddb495dd'}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/graphrag/language_model/providers/litellm/services/retry/exponential_retry.py", line 71, in aretry
+    return await func(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/graphrag/language_model/providers/litellm/chat_model.py", line 109, in _base_acompletion
+    return await acompletion(**new_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/utils.py", line 1643, in wrapper_async
+    raise e
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/utils.py", line 1489, in wrapper_async
+    result = await original_function(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/main.py", line 626, in acompletion
+    raise exception_type(
+          ^^^^^^^^^^^^^^^
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 2329, in exception_type
+    raise e
+  File "/mnt/workspace/Graphrag/lib/python3.11/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 376, in exception_type
+    raise NotFoundError(
+litellm.exceptions.NotFoundError: litellm.NotFoundError: OpenAIException - The model `qwen_flash` does not exist or you do not have access to it.
